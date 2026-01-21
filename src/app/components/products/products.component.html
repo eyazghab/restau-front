@@ -1,0 +1,35 @@
+<!-- Carousel Start -->
+<div class="container-fluid p-0 mb-5 pb-5">
+    <div id="header-carousel" class="carousel slide" data-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img class="w-100" src="assets/img/carousel-1.jpg" alt="Image">
+                <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                    <div class="p-3" style="max-width: 900px;">
+                        <h1 class="display-3 text-white mb-md-4">ALL Products</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Carousel End -->
+<table class="table">
+    <thead>
+        <tr>
+            
+            <th scope="col">Family One</th>
+            <th scope="col">Taste </th>
+            <th scope="col">Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let p of products">
+            
+            <td>{{p.Family}}</td>
+            <td>{{p.Taste}}</td>
+            <td>{{p.Price }}</td>
+        </tr>
+
+    </tbody>
+</table>

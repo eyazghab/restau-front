@@ -1,0 +1,93 @@
+<!-- Carousel Start -->
+<div class="container-fluid p-0 mb-5 pb-5">
+    <div id="header-carousel" class="carousel slide" data-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img class="w-100" src="assets/img/carousel-1.jpg" alt="Image">
+                <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                    <div class="p-3" style="max-width: 900px;">
+                        <h1 class="display-3 text-white mb-md-4">Sign Up</h1> 
+                        <h3 class="display-3 text-white mb-md-4">{{actualDate| date:"dd-MM/yyyy hh:mm" }}</h3>
+                    </div>
+                </div>
+            </div>   
+        </div>
+    </div>
+</div>
+<!-- Carousel End -->
+<!-- Contact Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <h1 class="section-title position-relative text-center mb-5">Create Your Compte</h1>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="contact-form bg-light rounded p-5">
+                    <div id="success"></div>
+                    <form [formGroup]="signupForm">
+                        <div class="form-row">
+                            <div class="col-sm-12 control-group">
+                                <input type="text" class="form-control p-4" formControlName="name" placeholder="Your Name" required="required" data-validation-required-message="Please enter your name" />
+                                <p class="help-block text-danger"></p>
+                            </div>
+                            <div *ngIf="signupForm.controls['name'].invalid &&  (signupForm.controls['name'].dirty || signupForm.controls['name'].touched)">
+                                <div *ngIf="signupForm.controls['name'].errors.required">
+                                   Name is Required
+                                </div>
+                                <div *ngIf="signupForm.controls['name'].errors.minlength">
+                                   Name must have atleast 3 chars
+                                </div>
+                              </div>
+                            <div class="col-sm-12 control-group">
+                                <input type="email" class="form-control p-4" formControlName="email" placeholder="Your Email" required="required" data-validation-required-message="Please enter your email" />
+                                <p class="help-block text-danger"></p>
+                            </div>
+                            <div *ngIf="signupForm.controls['email'].invalid &&  (signupForm.controls['email'].dirty || signupForm.controls['email'].touched)">
+                                <div *ngIf="signupForm.controls['email'].errors.required">
+                                 Email is Required
+                                </div>
+                                <div *ngIf="signupForm.controls['email'].errors.email">
+                                 Format Email Invalide
+                                </div>
+                              </div>
+                            <div class="col-sm-12 control-group">
+                                <input type="password" class="form-control p-4" formControlName="pwd" placeholder="Your password" required="required" data-validation-required-message="Please enter your Password" />
+                                <p class="help-block text-danger"></p>
+                            </div>
+                            <div *ngIf="signupForm.controls['pwd'].invalid &&  (signupForm.controls['pwd'].dirty || signupForm.controls['pwd'].touched)">
+                                <div *ngIf="signupForm.controls['pwd'].errors.required">
+                                 Password is Required
+                                </div>
+                                <div *ngIf="signupForm.controls['pwd'].errors.minlength || signupForm.controls['pwd'].errors.maxlength">
+                                  Password Invalide
+                                </div>
+                              </div>
+                            <div class="col-sm-12 control-group">
+                                <input type="password" class="form-control p-4" formControlName="confirmPwd" placeholder="Confirm  Password" required="required" data-validation-required-message="Confirm your Password" />
+                                <p class="help-block text-danger"></p>
+                            </div>
+                            <div *ngIf="signupForm.controls['confirmPwd'].invalid &&  (signupForm.controls['confirmPwd'].dirty || signupForm.controls['confirmPwd'].touched)">
+                                <div *ngIf="signupForm.controls['confirmPwd'].errors.required">
+                                 Confirm Password is Required
+                                </div>
+                                <div *ngIf="signupForm.controls['confirmPwd'].errors.minlength || signupForm.controls['confirmPwd'].errors.maxlength">
+                                 Confirm Password Invalide
+                                </div>
+                              </div>
+                        </div>
+                        
+                        <div>
+                            <button class="btn btn-primary btn-block py-3 px-5" type="submit" (click)="signup()">Validate</button>
+                        </div>
+                    </form>
+                    {{signupForm.value | json}}
+                    {{signupForm.valid | json }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Contact End -->
